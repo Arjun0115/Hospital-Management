@@ -14,19 +14,19 @@ public class PatientResponseDTO {
 
     private Long Id ;
 
-    private String pName ;
+    private String name ;
 
-    private long pAge ;
+    private long age ;
 
-    private GenderEnums pGender ;
+    private GenderEnums gender ;
 
-    private long pPhone ;
+    private long phone ;
 
-    private String pAddress ;
+    private String address ;
 
-    private LocalDateTime pAdmitDate ;
+    private LocalDateTime admitDate ;
 
-    private LocalDateTime pDischargeDate ;
+    private LocalDateTime dischargeDate ;
 
     private StatusEnms status ;
 }

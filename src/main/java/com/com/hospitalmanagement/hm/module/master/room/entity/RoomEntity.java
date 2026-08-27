@@ -25,6 +25,7 @@ public class RoomEntity {
     @Column( name = "m_rtype" , nullable = false)
     private RoomTypesEnums rType ;
 
+    @Enumerated(EnumType.STRING)
     @Column( name = "m_rstatus" , nullable = false)
     private StatusEnms status ;
 

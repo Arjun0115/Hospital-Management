@@ -86,9 +86,51 @@ public class DoctorServiceImpl implements DoctorService {
 
         List<DoctorEntity> entities = repository.findAll(DoctorSpecification.filter(filter)) ;
 
+        System.out.println(entities.getFirst().getDId());
+
         return mapper.toListResponse(entities) ;
     }
 
+    @Override
+    public  List<DoctorResponseDTO> findById(Long id){
+
+        repository.findById(id)
+                .orElseThrow(()-> new ResourceNotFoundException("Doctor not found")) ;
+
+        DoctorFilterDTO filter = new DoctorFilterDTO() ;
+        filter.setId(id);
+
+        List<DoctorEntity> response = repository.findAll(DoctorSpecification.filter(filter)) ;
+
+
+       return mapper.toListResponse(response) ;
+    }
+
+    @Override
+    public DoctorResponseDTO softDelete(Long id){
+
+        DoctorEntity entity = repository.findById(id)
+                .orElseThrow(()-> new ResourceNotFoundException("Doctor not found")) ;
+
+        entity.setStatus(StatusEnms.X);
+
+        entity = repository.save(entity) ;
+
+        return mapper.toResponse(entity);
+    }
+
+    @Override
+    public DoctorResponseDTO hardDelete(Long id){
+
+        DoctorEntity entity = repository.findById(id)
+                .orElseThrow(()-> new ResourceNotFoundException("Doctor not found")) ;
+
+        DoctorResponseDTO response = mapper.toResponse(entity);
+
+        repository.delete(entity);
+
+        return response;
+    }
 
 
 

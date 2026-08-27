@@ -30,7 +30,7 @@ public class DoctorSpecification {
             // id filter
             if(filter.getId() != null){
                 predicates.add(
-                        cb.notEqual(root.get("status") , StatusEnms.X)
+                        cb.equal(root.get("dId") , filter.getId())
                 ) ;
             }
 
@@ -76,14 +76,7 @@ public class DoctorSpecification {
                                 cb.like(root.get("dType") , keyword) ,
                                 cb.like(root.get("dDepartment") , keyword)
                 ) ;
-
-
-
-
-
                 predicates.add(gloablaSearch) ;
-
-
             }
 
 

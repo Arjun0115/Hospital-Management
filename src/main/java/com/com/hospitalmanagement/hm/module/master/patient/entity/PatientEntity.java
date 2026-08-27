@@ -42,6 +42,7 @@ public class PatientEntity {
     @Column( name = "m_pdisdate" )
     private LocalDateTime pDischargeDate ;
 
+    @Enumerated(EnumType.STRING)
     @Column( name = "m_pstatus" , nullable = false)
     private StatusEnms status ;
 

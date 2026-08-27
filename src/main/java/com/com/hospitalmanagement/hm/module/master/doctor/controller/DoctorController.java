@@ -40,6 +40,7 @@ public class DoctorController {
         return ResponseBuilder.update("Doctor" , response) ;
     }
 
+    // get all doctor data
     @GetMapping
     private ResponseEntity<ApiResponse<List<DoctorResponseDTO>>> getAll(DoctorFilterDTO filter){
 
@@ -49,6 +50,32 @@ public class DoctorController {
 
     }
 
+    // get by id
+    @GetMapping("/{id}")
+    private ResponseEntity<ApiResponse<List<DoctorResponseDTO>>> findById(@PathVariable Long id){
+
+        List<DoctorResponseDTO> response = service.findById(id) ;
+
+        return ResponseBuilder.fetch("Doctor" , response) ;
+    }
+
+    // soft delete
+    @DeleteMapping("/{id}")
+    private ResponseEntity<ApiResponse<DoctorResponseDTO>> softDelete(@PathVariable Long id){
+
+        DoctorResponseDTO response = service.softDelete(id);
+
+        return ResponseBuilder.delete("Doctor" , response) ;
+    }
+
+    // hard delete
+    @DeleteMapping("/hard/{id}")
+    private ResponseEntity<ApiResponse<DoctorResponseDTO>> hardDelete(@PathVariable Long id){
+
+        DoctorResponseDTO response = service.hardDelete(id);
+
+        return ResponseBuilder.delete("Doctor" , response) ;
+    }
 
 
 }

@@ -25,15 +25,19 @@ public class DoctorEntity {
     @Column( name = "m_dname" , nullable = false )
     private String dName ;
 
+    @Enumerated(EnumType.STRING)
     @Column( name = "m_dspecialization" , nullable = false )
     private DoctorSpecializationType dSpecialization ;
 
+    @Enumerated(EnumType.STRING)
     @Column( name = "m_dtype" , nullable = false)
     private DoctorTypeEnums dType ;
 
+    @Enumerated(EnumType.STRING)
     @Column( name = "m_ddepartment" , nullable = false )
     private DepartmentTypeEnums dDepartment ;
 
+    @Enumerated(EnumType.STRING)
     @Column( name = "m_dstatus" , nullable = false)
     private StatusEnms status ;
 

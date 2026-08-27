@@ -5,6 +5,7 @@ import com.com.hospitalmanagement.hm.common.enms.DepartmentTypeEnums;
 import com.com.hospitalmanagement.hm.common.enms.StatusEnms;
 import com.com.hospitalmanagement.hm.common.enms.doctorenms.DoctorSpecializationType;
 import com.com.hospitalmanagement.hm.common.enms.doctorenms.DoctorTypeEnums;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
@@ -16,13 +17,13 @@ public class DoctorResponseDTO {
 
     private Long Id ;
 
-    private String dName ;
+    private String name ;
 
-    private DoctorSpecializationType dSpecialization ;
+    private DoctorSpecializationType specialization ;
 
-    private DoctorTypeEnums dType ;
+    private DoctorTypeEnums type ;
 
-    private DepartmentTypeEnums dDepartment ;
+    private DepartmentTypeEnums department ;
 
     private StatusEnms status ;
 

@@ -14,6 +14,10 @@ public interface DoctorService {
 
     List<DoctorResponseDTO> getAll(DoctorFilterDTO filter) ;
 
+    List<DoctorResponseDTO> findById(Long id) ;
 
+    DoctorResponseDTO softDelete(Long id) ;
+
+    DoctorResponseDTO hardDelete(Long id) ;
 
 }
