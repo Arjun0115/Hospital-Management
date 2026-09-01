@@ -22,6 +22,7 @@ public class RoomEntity {
     @Column( name = "m_rno" , nullable = false)
     private long rNo ;
 
+    @Enumerated(EnumType.STRING)
     @Column( name = "m_rtype" , nullable = false)
     private RoomTypesEnums rType ;
 

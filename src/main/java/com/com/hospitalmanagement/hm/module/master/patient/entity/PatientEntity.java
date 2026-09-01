@@ -31,10 +31,13 @@ public class PatientEntity {
     private GenderEnums pGender ;
 
     @Column( name = "m_pphone" , nullable = false)
-    private long pPhone ;
+    private String pPhone ;
 
     @Column( name = "m_paddress" , nullable = false , length = 150 )
     private String pAddress ;
+
+    @Column( name = "m_pvisitdate")
+    private LocalDateTime pVisitDate ;
 
     @Column( name = "m_padate" )
     private LocalDateTime pAdmitDate ;

@@ -48,37 +48,40 @@ public class DoctorServiceImpl implements DoctorService {
     @Override
     public DoctorResponseDTO update(Long id , DoctorRequestDTO request){
 
-        DoctorEntity entitie = repository.findById(id)
+        DoctorEntity entity = repository.findById(id)
                 .orElseThrow(()-> new ResourceNotFoundException("Doctor not found")) ;
 
-        if(entitie.getStatus() != StatusEnms.X){
+        if(entity.getStatus() != StatusEnms.X){
 
             if(request.getDName() != null){
-                entitie.setDName(request.getDName());
+                entity.setDName(request.getDName());
             }
 
             if(request.getDSpecialization() != null){
-                entitie.setDSpecialization(request.getDSpecialization());
+                entity.setDSpecialization(request.getDSpecialization());
             }
 
             if(request.getDType() != null ){
-                entitie.setDType(request.getDType());
+                entity.setDType(request.getDType());
             }
 
             if(request.getDDepartment() != null ){
-                entitie.setDDepartment(request.getDDepartment());
+                entity.setDDepartment(request.getDDepartment());
             }
 
-            entitie.setStatus(request.getStatus());
+            if(request.getStatus() != StatusEnms.X){
+                entity.setStatus(request.getStatus());
+            }
 
-            entitie = repository.save(entitie) ;
+
+            entity = repository.save(entity) ;
 
         }
         else {
             throw new ResourceNotFoundException("Doctor not found") ;
         }
 
-        return mapper.toResponse(entitie) ;
+        return mapper.toResponse(entity) ;
     }
 
     @Override
@@ -92,7 +95,7 @@ public class DoctorServiceImpl implements DoctorService {
     }
 
     @Override
-    public  List<DoctorResponseDTO> findById(Long id){
+    public  List<DoctorResponseDTO> getById(Long id){
 
         repository.findById(id)
                 .orElseThrow(()-> new ResourceNotFoundException("Doctor not found")) ;

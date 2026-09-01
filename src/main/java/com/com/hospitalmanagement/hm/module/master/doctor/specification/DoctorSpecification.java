@@ -71,12 +71,12 @@ public class DoctorSpecification {
 
                 String keyword = "%" + filter.getGlobalSearch().trim().toLowerCase() + "%" ;
 
-                Predicate gloablaSearch = cb.or(
+                Predicate globalSearch = cb.or(
                                 cb.like(root.get("dSpecialization") , keyword) ,
                                 cb.like(root.get("dType") , keyword) ,
                                 cb.like(root.get("dDepartment") , keyword)
                 ) ;
-                predicates.add(gloablaSearch) ;
+                predicates.add(globalSearch) ;
             }
 
 

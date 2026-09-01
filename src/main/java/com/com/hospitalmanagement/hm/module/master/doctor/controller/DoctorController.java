@@ -52,9 +52,9 @@ public class DoctorController {
 
     // get by id
     @GetMapping("/{id}")
-    private ResponseEntity<ApiResponse<List<DoctorResponseDTO>>> findById(@PathVariable Long id){
+    private ResponseEntity<ApiResponse<List<DoctorResponseDTO>>> getById(@PathVariable Long id){
 
-        List<DoctorResponseDTO> response = service.findById(id) ;
+        List<DoctorResponseDTO> response = service.getById(id) ;
 
         return ResponseBuilder.fetch("Doctor" , response) ;
     }

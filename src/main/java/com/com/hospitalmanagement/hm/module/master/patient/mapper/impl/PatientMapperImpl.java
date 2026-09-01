@@ -29,6 +29,7 @@ public class PatientMapperImpl implements PatientMapper {
         response.setGender(entity.getPGender());
         response.setPhone(entity.getPPhone());
         response.setAddress(entity.getPAddress());
+        response.setVisitDate(entity.getPVisitDate());
         response.setAdmitDate(entity.getPAdmitDate());
         response.setDischargeDate(entity.getPDischargeDate());
         response.setStatus(entity.getStatus());
