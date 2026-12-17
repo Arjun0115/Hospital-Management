@@ -89,8 +89,6 @@ public class DoctorServiceImpl implements DoctorService {
 
         List<DoctorEntity> entities = repository.findAll(DoctorSpecification.filter(filter)) ;
 
-        System.out.println(entities.getFirst().getDId());
-
         return mapper.toListResponse(entities) ;
     }
 
